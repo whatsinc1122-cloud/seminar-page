@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美容室のための業務効率化AI活用セミナー</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --coral: #D4614A;
+    --coral-light: #E8896E;
+    --coral-pale: #F5EDE9;
+    --dark: #1A1A1A;
+    --dark-mid: #2C2C2C;
+    --gray-warm: #7A7570;
+    --gray-light: #E8E5E0;
+    --gray-pale: #F4F2EF;
+    --beige: #F9F7F4;
+    --white: #FFFFFF;
+    --border: #D8D4CE;
+    --text: #2A2620;
+    --text-mid: #5A5550;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--beige);
+    color: var(--text);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ─── PAGE WRAPPER ─── */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--white);
+    box-shadow: 0 0 60px rgba(0,0,0,0.08);
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    background: var(--dark);
+    padding: 100px 80px 80px;
+    position: relative;
+    overflow: hidden;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(212,97,74,0.15);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(212,97,74,0.25);
+  }
+
+  .cover-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--coral);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .cover-title-jp {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.45;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+
+  .cover-title-jp span {
+    color: var(--coral-light);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+  }
+
+  .cover-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    letter-spacing: 0.08em;
+  }
+
+  .cover-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--coral);
+    margin: 36px 0;
+  }
+
+  .cover-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+  }
+
+  .cover-meta-item {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 16px;
+  }
+
+  .cover-meta-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .cover-meta-value {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section {
+    padding: 72px 80px;
+  }
+
+  .section-alt {
+    background: var(--gray-pale);
+  }
+
+  .section-dark {
+    background: var(--dark-mid);
+  }
+
+  .section-coral {
+    background: var(--coral-pale);
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--coral);
+    line-height: 1;
+    opacity: 0.6;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+
+  .section-title-dark {
+    color: var(--white);
+  }
+
+  /* ─── AGENDA ─── */
+  .agenda-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .agenda-card {
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative;
+    background: var(--white);
+  }
+
+  .agenda-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+  }
+
+  .agenda-card-a::before { background: var(--coral); }
+  .agenda-card-b::before { background: var(--dark); }
+
+  .agenda-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--coral);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .agenda-card-b .agenda-time { color: var(--dark); }
+
+  .agenda-time-unit {
+    font-size: 12px;
+    color: var(--gray-warm);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+
+  .agenda-org {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--coral);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .agenda-card-b .agenda-org { color: var(--dark); }
+
+  .agenda-heading {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .agenda-items {
+    list-style: none;
+  }
+
+  .agenda-items li {
+    font-size: 13px;
+    color: var(--text-mid);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--gray-light);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+
+  .agenda-items li::before {
+    content: '—';
+    color: var(--coral);
+    flex-shrink: 0;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+
+  .agenda-card-b .agenda-items li::before { color: var(--dark); }
+
+  /* ─── SPEAKER CARD ─── */
+  .speaker-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .speaker-left {}
+
+  .speaker-avatar {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--gray-light);
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .speaker-avatar-inner {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--gray-warm);
+    opacity: 0.4;
+  }
+
+  .speaker-name-jp {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .speaker-name-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--gray-warm);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .speaker-badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 4px 10px;
+    background: var(--coral);
+    color: white;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  .speaker-right {}
+
+  .speaker-intro {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.9;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ach-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .ach-item {
+    padding: 16px;
+    background: var(--gray-pale);
+  }
+
+  .ach-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--coral);
+    line-height: 1;
+  }
+
+  .ach-desc {
+    font-size: 11px;
+    color: var(--text-mid);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    color: var(--text-mid);
+    border-radius: 20px;
+  }
+
+  /* ─── LECTURE PREVIEW ─── */
+  .lecture-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    margin-top: 36px;
+    border: 1px solid var(--border);
+  }
+
+  .lecture-item {
+    background: var(--white);
+    padding: 28px;
+    position: relative;
+  }
+
+  .lecture-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--coral);
+    opacity: 0.3;
+    line-height: 1;
+    position: absolute;
+    top: 20px; right: 24px;
+  }
+
+  .lecture-icon {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .lecture-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .lecture-desc {
+    font-size: 12px;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  /* ─── WHATS SECTION ─── */
+  .whats-profile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+
+  .profile-block {
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .profile-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .profile-rows dt {
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.1em;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+  }
+
+  .profile-rows dd {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .strength-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 36px;
+  }
+
+  .strength-item {
+    padding: 28px 24px;
+    background: var(--dark-mid);
+    position: relative;
+  }
+
+  .strength-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--coral);
+    opacity: 0.5;
+  }
+
+  .strength-title-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--coral-light);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .strength-title-jp {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+
+  .strength-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.7;
+  }
+
+  .lecture-dark {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .lecture-dark-item {
+    padding: 28px;
+    background: var(--dark-mid);
+  }
+
+  .lecture-dark-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--coral);
+    opacity: 0.4;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .lecture-dark-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .lecture-dark-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.7;
+  }
+
+  /* ─── CLOSING / FLOW ─── */
+  .flow-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 36px;
+  }
+
+  .flow-item {
+    flex: 1;
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+    border-right: none;
+    position: relative;
+    background: var(--white);
+  }
+
+  .flow-item:last-child {
+    border-right: 1px solid var(--border);
+  }
+
+  .flow-arrow {
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+    background: var(--coral);
+    clip-path: polygon(0 20%, 65% 20%, 65% 0, 100% 50%, 65% 100%, 65% 80%, 0 80%);
+  }
+
+  .flow-step {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--coral);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .flow-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .flow-desc {
+    font-size: 11px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  /* ─── NOTE ─── */
+  .note-box {
+    margin-top: 48px;
+    padding: 28px 32px;
+    border-left: 3px solid var(--coral);
+    background: var(--coral-pale);
+  }
+
+  .note-box p {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.8;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    padding: 48px 80px;
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .footer-left {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.15em;
+  }
+
+  .footer-right {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ─── DIVIDER ─── */
+  .section-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 80px;
+  }
+
+  /* ─── INLINE TABLE ─── */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 16px;
+  }
+  .info-table tr { border-bottom: 1px solid var(--border); }
+  .info-table tr:first-child { border-top: 1px solid var(--border); }
+  .info-table th {
+    text-align: left;
+    padding: 12px 16px 12px 0;
+    color: var(--gray-warm);
+    font-weight: 400;
+    width: 120px;
+    vertical-align: top;
+  }
+  .info-table td {
+    padding: 12px 0;
+    color: var(--text);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══════════════════════════════════
+       COVER
+  ═══════════════════════════════════ -->
+  <div class="cover">
+    <div class="cover-eyebrow">Seminar Proposal — For Triple S Group</div>
+    <div class="cover-title-jp">
+      美容室のための<br>
+      業務効率化<span> × AI活用</span><br>セミナー
+    </div>
+    <div class="cover-sub">Beauty Salon Business Efficiency &amp; AI Seminar</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Organizer</div>
+        <div class="cover-meta-value">株式会社WHATS</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Speaker</div>
+        <div class="cover-meta-value">株式会社GIVE-FORWARD</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Duration</div>
+        <div class="cover-meta-value">90分<br><span style="font-size:11px;opacity:0.6">AI講義 60分 + WHATS講義 30分</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════
+       AGENDA
+  ═══════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">01</div>
+      <div>
+        <div class="section-title">セミナー概要とプログラム</div>
+        <div style="font-size:12px;color:var(--gray-warm);margin-top:4px;">Overview &amp; Program</div>
+      </div>
+    </div>
+
+    <table class="info-table" style="margin-bottom:40px;">
+      <tr><th>主催</th><td>株式会社WHATS</td></tr>
+      <tr><th>登壇</th><td>株式会社GIVE-FORWARD（前半講師）／株式会社WHATS（後半）</td></tr>
+      <tr><th>対象</th><td>株式会社トリプルエス グループ各社（美容室オーナー・経営幹部）</td></tr>
+      <tr><th>時間</th><td>合計90分</td></tr>
+      <tr><th>形式</th><td>対面セミナー（会場調整中）</td></tr>
+    </table>
+
+    <div class="agenda-grid">
+      <div class="agenda-card agenda-card-a">
+        <div class="agenda-time">60</div>
+        <div class="agenda-time-unit">分 — PART 1</div>
+        <div class="agenda-org">登壇：株式会社 GIVE-FORWARD</div>
+        <div class="agenda-heading">美容室に特化した<br>生成AI活用講義</div>
+        <ul class="agenda-items">
+          <li>美容業界が今まさに直面する業務課題の整理</li>
+          <li>生成AIで解決できる具体的なユースケース紹介</li>
+          <li>発信業務（SNS・ブログ・口コミ返信）の自動化</li>
+          <li>接客・提案力・スタッフ教育への活用方法</li>
+          <li>実践デモ・ハンズオン体験（予定）</li>
+        </ul>
+      </div>
+      <div class="agenda-card agenda-card-b">
+        <div class="agenda-time">30</div>
+        <div class="agenda-time-unit">分 — PART 2</div>
+        <div class="agenda-org">登壇：株式会社 WHATS</div>
+        <div class="agenda-heading">内装設計 × 業務効率化<br>開業・集客支援のご紹介</div>
+        <ul class="agenda-items">
+          <li>WHATSの内装設計・施工事業のご紹介</li>
+          <li>内装デザインがもたらす業務効率化の観点</li>
+          <li>美容室の開業支援（設計から施工まで）</li>
+          <li>SNSで映える空間づくりと集客戦略のつながり</li>
+          <li>グループ各社への個別対応について</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════
+       PART 1 — GIVE-FORWARD
+  ═══════════════════════════════════ -->
+  <div class="section section-coral">
+    <div class="section-label">
+      <div class="section-num">02</div>
+      <div>
+        <div class="section-title">PART 1 — 生成AI活用講義</div>
+        <div style="font-size:12px;color:var(--gray-warm);margin-top:4px;">株式会社 GIVE-FORWARD</div>
+      </div>
+    </div>
+
+    <div class="speaker-layout">
+      <div class="speaker-left">
+        <div class="speaker-avatar">
+          <div class="speaker-avatar-inner">KS</div>
+        </div>
+        <div class="speaker-badge">Founder / CEO</div>
+        <div style="margin-top:10px;">
+          <div class="speaker-name-jp">鈴木 啓生</div>
+          <div class="speaker-name-en">Keisei Suzuki</div>
+        </div>
+        <div class="tag-list" style="margin-top:12px;">
+          <span class="tag">一等無人航空機操縦士</span>
+          <span class="tag">生成AI教育</span>
+          <span class="tag">美容業界</span>
+        </div>
+      </div>
+
+      <div class="speaker-right">
+        <div class="speaker-intro">
+          株式会社リクルート在籍時（2021〜2024年）、『ホットペッパービューティー』事業の新規開拓営業として全国表彰20回超・MVP等を多数受賞。全社3,000名中TOP15（年間表彰）を達成し、300店舗以上の美容サロンを支援。<br><br>
+          その経験をもとに2025年4月、株式会社GIVE-FORWARDを創業。美容業界の現場知をAIで仕組みに変える専門家として、累計120社超に研修・導入支援を提供している。
+        </div>
+
+        <div class="ach-grid">
+          <div class="ach-item">
+            <div class="ach-num">120<span style="font-size:16px;">社+</span></div>
+            <div class="ach-desc">研修・AI導入支援<br>累計企業数</div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-num">3,000<span style="font-size:16px;">名+</span></div>
+            <div class="ach-desc">講座・研修<br>累計受講者数</div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-num">300<span style="font-size:16px;">店+</span></div>
+            <div class="ach-desc">支援経験を持つ<br>美容サロン数</div>
+          </div>
+          <div class="ach-item">
+            <div class="ach-num">10<span style="font-size:16px;">都県</span></div>
+            <div class="ach-desc">全国展開中の<br>導入エリア数</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <div style="font-size:10px;letter-spacing:0.15em;color:var(--gray-warm);margin-bottom:8px;text-transform:uppercase;font-family:'Cormorant Garamond',serif;">主な受賞・実績</div>
+          <ul style="list-style:none;font-size:12px;color:var(--text-mid);line-height:2;">
+            <li>● 岡山県「HARE-RISE PROJECT」アクセラレーション支援企業に採択（令和8年度）</li>
+            <li>● freee株式会社主催「起業の顔・主役の顔」賞 受賞</li>
+            <li>● HOT PEPPER Beauty AWARD 2025 GOLD受賞サロンへの研修実績</li>
+            <li>● スポニチ・毎日新聞・産経新聞 等メディア掲載多数</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lecture Topics -->
+    <div style="margin-top:48px;">
+      <div style="font-size:10px;letter-spacing:0.2em;color:var(--gray-warm);text-transform:uppercase;font-family:'Cormorant Garamond',serif;margin-bottom:6px;">Lecture Contents — 講義内容（予定）</div>
+      <div style="font-size:12px;color:var(--text-mid);margin-bottom:4px;">
+        ※ 開催まで約4ヶ月のためAI技術の状況変化に応じて内容をアップデート予定。以下は現時点での想定テーマです。
+      </div>
+    </div>
+
+    <div class="lecture-grid">
+      <div class="lecture-item">
+        <div class="lecture-num">01</div>
+        <div class="lecture-title">発信業務の自動化</div>
+        <div class="lecture-desc">ブログ・クーポン・SNS投稿・口コミ返信などに費やしていた時間をAIで大幅に削減。毎月0件だった投稿が20件超になった事例も。</div>
+      </div>
+      <div class="lecture-item">
+        <div class="lecture-num">02</div>
+        <div class="lecture-title">接客・提案力の言語化</div>
+        <div class="lecture-desc">メニュー提案・ホームケアのすすめ方・価格改定の説明文など「言葉にしづらい業務」をAIがサポート。スタッフ間の提案力の差も均質化。</div>
+      </div>
+      <div class="lecture-item">
+        <div class="lecture-num">03</div>
+        <div class="lecture-title">スタッフ教育・マニュアル整備</div>
+        <div class="lecture-desc">カウンセリング設計・研修内容の記録・マニュアル作成をAIが支援。属人化した教育を「仕組み」へ。育成にかける時間と質が変わる。</div>
+      </div>
+      <div class="lecture-item">
+        <div class="lecture-num">04</div>
+        <div class="lecture-title">口コミ・顧客データの活用</div>
+        <div class="lecture-desc">スタイリスト別の口コミをAIで分析し、強みと改善点を可視化。顧客情報のデジタル化・共有化にも応用可能。</div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <p>
+        <strong>Before / After（想定される成果）</strong><br>
+        生成AIの活用で、発信業務の時間を最大 <strong>80%削減</strong>、メニュー提案・店販の成約率を <strong>1.5倍向上</strong>、年間一人あたり最大 <strong>240時間の工数節約</strong> が見込まれます（GIVE-FORWARD社調べ・想定値）。<br>
+        生まれた時間を「技術練習・カウンセリング・顧客対応」という本来の業務に充てていただくことが、本セミナーの目指すゴールです。
+      </p>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════
+       PART 2 — WHATS
+  ═══════════════════════════════════ -->
+  <div class="section section-dark">
+    <div class="section-label">
+      <div class="section-num" style="color:var(--coral-light);opacity:0.5;">03</div>
+      <div>
+        <div class="section-title section-title-dark">PART 2 — 内装設計 × 業務効率化</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:4px;">株式会社 WHATS</div>
+      </div>
+    </div>
+
+    <div class="whats-profile">
+      <div class="profile-block">
+        <div class="profile-label">Company Profile</div>
+        <dl class="profile-rows">
+          <dt>社名</dt><dd>株式会社WHATS</dd>
+          <dt>設立</dt><dd>2002年11月22日</dd>
+          <dt>代表取締役</dt><dd>関根博之</dd>
+          <dt>所在地</dt><dd>東京都港区西麻布1-4-23 コア西麻布 2F</dd>
+          <dt>業務内容</dt><dd>店舗・住宅・オフィスデザイン／設計・施工／特注家具・看板／企画プロデュース</dd>
+        </dl>
+      </div>
+      <div class="profile-block">
+        <div class="profile-label">Our Track Record</div>
+        <dl class="profile-rows">
+          <dt>業歴</dt><dd>20年以上、紹介・固定客中心で高品質サービスを提供</dd>
+          <dt>対応業種</dt><dd>美容室・ピラティス・クリニック・バー・オフィスなど多業種</dd>
+          <dt>施工拡大</dt><dd>近年は新規受注も積極的に対応中</dd>
+          <dt>価格帯</dt><dd>坪単価60〜65万円が目安（ご予算起案型にも対応）</dd>
+          <dt>施工形態</dt><dd>設計施工一括 / 設計のみ / 施工のみ の3形態</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="strength-row">
+      <div class="strength-item">
+        <div class="strength-title-en">Lighting Design</div>
+        <div class="strength-title-jp">女性を美人にする照明計画</div>
+        <div class="strength-desc">美容系店舗の施工実績が豊富。「顔映りのよい照明」「色温度設計」は最重要項目として毎案件で徹底。施術後の鏡映りがリピートに直結する。</div>
+      </div>
+      <div class="strength-item">
+        <div class="strength-title-en">Trend Intelligence</div>
+        <div class="strength-title-jp">トレンドを捉えた、時代に左右されない空間</div>
+        <div class="strength-desc">SNS普及により内装トレンドのサイクルが急速化。流行を取り込みながらも長く使える設計を提案。韓国風→デザートモダンの変遷にも柔軟対応。</div>
+      </div>
+      <div class="strength-item">
+        <div class="strength-title-en">Photo-Ready Space</div>
+        <div class="strength-title-jp">SNS映えする空間をローコストで</div>
+        <div class="strength-desc">店舗の目的に応じ、写真映えする空間構成をコストパフォーマンス高く実現。集客に直結するビジュアルへの投資対効果を最大化する設計思想。</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:16px;">
+      <div style="font-size:10px;letter-spacing:0.2em;color:rgba(255,255,255,0.3);text-transform:uppercase;font-family:'Cormorant Garamond',serif;margin-bottom:6px;">Lecture Contents — 講義内容（予定）</div>
+    </div>
+
+    <div class="lecture-dark">
+      <div class="lecture-dark-item">
+        <div class="lecture-dark-num">01</div>
+        <div class="lecture-dark-title">内装設計と業務効率化の関係</div>
+        <div class="lecture-dark-desc">空間設計は「デザイン」だけでなく、スタッフの動線・施術効率・顧客体験に直結する。WHATSが考える「効率の良いサロン設計」の視点を解説。</div>
+      </div>
+      <div class="lecture-dark-item">
+        <div class="lecture-dark-num">02</div>
+        <div class="lecture-dark-title">美容室の開業・改装支援</div>
+        <div class="lecture-dark-desc">設計から施工まで一貫してサポート。予算起案型とデザイン先行型の2アプローチで、各店舗の目標に合わせた最適プランを提案。</div>
+      </div>
+      <div class="lecture-dark-item">
+        <div class="lecture-dark-num">03</div>
+        <div class="lecture-dark-title">SNS集客と空間戦略</div>
+        <div class="lecture-dark-desc">「映える空間」は現代の集客ツール。照明・素材・レイアウトがSNS投稿に与える影響と、投稿が増える設計の考え方をお伝えする。</div>
+      </div>
+      <div class="lecture-dark-item">
+        <div class="lecture-dark-num">04</div>
+        <div class="lecture-dark-title">グループ各社への個別対応</div>
+        <div class="lecture-dark-desc">トリプルエスグループ各社の店舗状況・課題をヒアリングし、セミナー後の個別相談も受付。改装計画・新規出店の検討にもフレキシブルに対応。</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════
+       SCHEDULE / FLOW
+  ═══════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">04</div>
+      <div>
+        <div class="section-title">開催までの流れ（予定）</div>
+        <div style="font-size:12px;color:var(--gray-warm);margin-top:4px;">Timeline</div>
+      </div>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-item">
+        <div class="flow-arrow"></div>
+        <div class="flow-step">Step 01</div>
+        <div class="flow-title">開催決定・<br>日程調整</div>
+        <div class="flow-desc">グループ各社の参加者数・開催日・会場を確定</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-arrow"></div>
+        <div class="flow-step">Step 02</div>
+        <div class="flow-title">事前アンケート<br>実施</div>
+        <div class="flow-desc">AI活用リテラシー・業務課題・利用ツールを事前把握</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-arrow"></div>
+        <div class="flow-step">Step 03</div>
+        <div class="flow-title">コンテンツ<br>カスタマイズ</div>
+        <div class="flow-desc">アンケート結果を踏まえ、両社の講義内容を最終設計</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-step">Step 04</div>
+        <div class="flow-title">セミナー当日<br>開催</div>
+        <div class="flow-desc">AI講義60分 + WHATS紹介30分、個別相談も対応</div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <p>
+        開催は約4ヶ月後を予定しています。AIを取り巻く環境は変化が速く、セミナー内容もその時点での最新情報にアップデートして提供します。現段階では「参加者が明日から使える実践的な知識を持ち帰れること」を最重要ゴールとして設計を進めています。
+      </p>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════ -->
+  <div class="footer">
+    <div class="footer-left">
+      WHATS Inc. × GIVE-FORWARD Inc.<br>
+      Seminar Proposal 2025
+    </div>
+    <div class="footer-right">
+      主催：株式会社WHATS<br>
+      info@whatsinc.jp ／ 03-5414-1313
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
